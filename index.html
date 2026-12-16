@@ -443,7 +443,58 @@
 
     <section id="results" class="story-section fade-in">
       <h2>Results</h2>
-      <!-- Add content, static figures (<figure class="media-block"><img>), and interactive charts (<iframe>) here -->
+
+    <!-- Hafsa -->
+      <style>
+  .analysis-section {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #2c333a;
+    margin: 1.5rem 0;
+  }
+
+  .map-embed-container {
+    width: 100%;
+    margin: 1.5rem 0;
+    border: 1px solid #d8dee4;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #ffffff;
+  }
+
+  .map-embed-container iframe {
+    display: block;
+    width: 100%;
+    height: 650px;
+    border: none;
+  }
+</style>
+
+<div class="analysis-section">
+  <p>
+    Here we compare socioeconomic and food access need indicators across 859 populated census tracts in Alameda, Contra Costa, and San Francisco counties using 2020–2024 US Census ACS 5-year estimates. Across all selected tracts, drop-down switches the comparison of 4 key need indicators (% no vehicle, below poverty, receiving SNAP, median income) and hovering over a tract shows detailed metrics. Darker colors indicate higher need; thus, the income scale is reversed. Bold black outlines highlight the top 15 ‘high need’ tracts (areas in top 25% for both zero-vehicle households and SNAP participation).
+  </p>
+
+  <div class="map-embed-container">
+    <iframe
+      src="outputs/high_need_census_tract_analysis.html"
+      title="High Need Census Tract Analysis Map"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <p>
+    The top 15 tracts identified as ‘high need’ reveal a heavy concentration in SF urban areas, particularly in the Tenderloin, Chinatown, and Fillmore districts. Because of the equal weighting between zero-vehicle households and the percentage receiving SNAP, this analysis may tend to prioritize the transit SF neighborhoods over car-dependent East Bay areas. Across the top 10 tracts, 68.1% to 92.2% of households lack a vehicle, median incomes are between $12,908- $28,958, and 37.0% to 91.3% receive SNAP, which all still points to a strong reliance and need for walkable food access. The tract 9805.01, sitting at the top with 100% of residents below 200% of the poverty line and a $12,908 median income, represents a large swath of McLaren Park with a smaller residential community, which mainly consists of a senior housing population (U.S. Census Bureau, 2024). This presents an acute need since much of the population faces a combination of very low income and minimal vehicle ownership. On the other hand, suppressed median income data in the Tenderloin (tracts: 124.03 &amp; 124.04) may be due to estimates having high concentrations of single room occupancy hotels or transitional housing because of small sample sizes and high margins of error. This highlights why pairing income with SNAP and vehicle-access indicators is important, so vulnerable populations are not overlooked.
+  </p>
+</div>
+
+    <!--robin-->
+
+    <!--kwang-->
+
+    <!--vianna-->
+
+      
     </section>
 
     <section id="conclusion" class="story-section fade-in">
