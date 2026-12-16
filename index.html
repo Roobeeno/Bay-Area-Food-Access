@@ -608,70 +608,155 @@
     </section>
 
     <section id="conclusion" class="story-section fade-in">
-      <h2>Conclusion</h2>
-      <!-- Add content here -->
-    </section>
+  <style>
+    #conclusion .conclusion-content {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #2c333a;
+      margin: 1.5rem 0;
+    }
+  </style>
+
+  <h2>Conclusion</h2>
+
+  <div class="conclusion-content">
+    <p>
+      Our analysis covers extensively more than the USDA’s definition of ‘food desert.’ Measuring straight-line distance to the nearest grocery store fails to capture true food access across Alameda, Contra Costa, and San Francisco counties. Pairing street-network travel times with vehicle ownership and store-type ratios reveals a regional divide: the Bay Area features communities in SF and Contra Costa where high car ownership, dense retail, and dense living areas keep travel times short, in contrast to communities like West Oakland, North Richmond, and parts of the Antioch and Pittsburg corridors that face the steepest combined burden of low vehicle access, long walks, and higher concentrations of convenience and liquor stores.
+    </p>
+
+    <p>
+      Also, though distance to stores does not strongly correlate with health factors, socioeconomic indicators like median income and SNAP participation correlate strongly with diabetes, stroke, and obesity. Future work should incorporate public transit schedules, grocery pricing, and cultural food subtypes to better reflect where residents actually shop. Pairing finer-grained metrics with targeted transit improvements and healthy retail incentives in high-penalty tracts will help policymakers address mobility barriers and the deeper economic drivers of diet-related disease, beyond what the USDA definition can capture.
+    </p>
+  </div>
+</section>
 
     <section id="limitations" class="story-section fade-in">
-      <h2>Limitations</h2>
-      <!-- Add content here -->
-    </section>
+  <style>
+    #limitations .limitations-content {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #2c333a;
+      margin: 1.5rem 0;
+    }
+
+    #limitations .limitations-content h3 {
+      color: #1f2328;
+      margin-top: 1.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #limitations .limitations-content h3:first-child {
+      margin-top: 0;
+    }
+  </style>
+
+  <h2>Limitations</h2>
+
+  <div class="limitations-content">
+    <h3>Urban vs. Suburban Areas</h3>
+    <p>
+      In census-level analysis, need score averages weigh zero-vehicle households equally with SNAP participation. This prioritizes high rankings to predominantly be SF neighborhoods where transit-dense tracts consisting of zero-vehicle ownership are quite common, as opposed to lower-income, car-dependent areas in Alameda or Contra Costa counties where households may need to maintain vehicle access despite their financial situation.
+    </p>
+
+    <h3>MAUP &amp; Census Boundaries</h3>
+    <p>
+      Our tract-level analysis is impacted by the Modifiable Areal Unit Problem (MAUP), since aggregations of household data estimates into Census boundaries can shape the spatial patterns we find through our analysis. Large non-residential areas may also be visually exaggerated when, in reality, the residential area is made up of a smaller population, such as in tract 9805.01 (McLaren Park). Additionally, Census tract boundaries are administrative and may not accurately reflect how residents actually access food retail, since they may cross tract borders to shop based on their preferences, work, or daily routines. Our metrics do not include actual shopping behavior and assume people go to stores that are close to them.
+    </p>
+
+    <h3>Public Health</h3>
+    <p>
+      We did not find meaningful correlations between food swamp metrics and public health data, but that does not mean food environments do not affect health, since extensive research links good nutrition to health outcomes. Again, tract-level estimates can hide differences at a more granular level, such as disparities among specific populations or differences in diet quality. There may also be confounding variables, such as access to healthcare and age.
+    </p>
+
+    <h3>Cultural Food Metrics &amp; Store Data</h3>
+    <p>
+      We observed little information on what items cultural stores carried in our data, and it is likely many stores were mislabeled or omitted. For food swamp metrics, we solely count the number of stores in the area—not what they sell, how much groceries cost, or whether people actually shop there. In addition, we do not know for sure how many people shop at ethnic stores simply because it aligns with their background, or vice versa; however, having those options available in general is still valuable. Community surveys, store audits, and interviews would be ideal to gather further insights into what people buy for their food needs and where they shop.
+    </p>
+  </div>
+</section>
 
     <section id="references" class="story-section fade-in">
-      <h2>References</h2>
-      <style>
-        .apa-references {
-          font-size: 0.95rem;
-          line-height: 1.6;
-          color: #2c333a;
-          margin: 1.5rem 0;
-        }
+  <h2>References</h2>
+  <style>
+    .apa-references {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #2c333a;
+      margin: 1.5rem 0;
+    }
 
-        .apa-references p {
-          padding-left: 2rem;
-          text-indent: -2rem;
-          margin-bottom: 1rem;
-          overflow-wrap: break-word;
-          word-wrap: break-word;
-        }
+    .apa-references p {
+      padding-left: 2rem;
+      text-indent: -2rem;
+      margin-bottom: 1rem;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
 
-        .apa-references a {
-          color: #1e6bb8;
-          text-decoration: underline;
-        }
+    .apa-references a {
+      color: #1e6bb8;
+      text-decoration: underline;
+    }
 
-        .apa-references a:hover {
-          color: #144a80;
-        }
-      </style>
+    .apa-references a:hover {
+      color: #144a80;
+    }
+  </style>
 
-      <div class="apa-references">
-        <p>
-          Boeing, G. (2025). Modeling and analyzing urban networks and amenities with OSMnx. <em>Geographical Analysis</em>, <em>57</em>(4), 567–577. <a href="https://doi.org/10.1111/gean.70009" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/gean.70009</a>
-        </p>
+  <div class="apa-references">
+    <p>
+      Boeing, G. (2025). Modeling and analyzing urban networks and amenities with OSMnx. <em>Geographical Analysis</em>, <em>57</em>(4), 567–577. <a href="https://doi.org/10.1111/gean.70009" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/gean.70009</a>
+    </p>
 
-        <p>
-          Centers for Disease Control and Prevention. (2025, December 4). <em>PLACES: Local data for better health, county data, 2025 release</em> [Data set]. <a href="https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb/about_data" target="_blank" rel="noopener noreferrer">https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb/about_data</a>
-        </p>
+    <p>
+      Centers for Disease Control and Prevention. (2025, December 4). <em>PLACES: Local data for better health, county data, 2025 release</em> [Data set]. <a href="https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb/about_data" target="_blank" rel="noopener noreferrer">https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb/about_data</a>
+    </p>
 
-        <p>
-          Espino, P. L. (n.d.). <em>Data</em>. <a href="https://sites.google.com/view/pilambdaepsilon/data" target="_blank" rel="noopener noreferrer">https://sites.google.com/view/pilambdaepsilon/data</a>
-        </p>
+    <p>
+      Espino, P. L. (n.d.). <em>Data</em>. <a href="https://sites.google.com/view/pilambdaepsilon/data" target="_blank" rel="noopener noreferrer">https://sites.google.com/view/pilambdaepsilon/data</a>
+    </p>
 
-        <p>
-          Ghosh-Dastidar, M., Hunter, G., Collins, R. L., Zenk, S. N., Cummins, S., Beckman, R., Nugroho, A. K., Sloan, J. C., Wagner, L., &amp; Dubowitz, T. (2017). Does opening a supermarket in a food desert change the food environment? <em>Health &amp; Place</em>, <em>46</em>, 249–256. <a href="https://doi.org/10.1016/j.healthplace.2017.06.002" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.healthplace.2017.06.002</a>
-        </p>
+    <p>
+      Foti, F., Waddell, P., &amp; Luxen, D. (2012). <em>A generalized computational framework for accessibility: From the pedestrian to the metropolitan scale</em> [Conference presentation]. 4th Transportation Research Board Conference on Innovations in Travel Modeling (ITM), Tampa, FL, United States. <a href="https://onlinepubs.trb.org/onlinepubs/conferences/2012/4thITM/Papers-A/0117-000062.pdf" target="_blank" rel="noopener noreferrer">https://onlinepubs.trb.org/onlinepubs/conferences/2012/4thITM/Papers-A/0117-000062.pdf</a>
+    </p>
 
-        <p>
-          Google. (n.d.). <em>Google Maps Platform</em>. Google for Developers. <a href="https://developers.google.com/maps" target="_blank" rel="noopener noreferrer">https://developers.google.com/maps</a>
-        </p>
+    <p>
+      Ghosh-Dastidar, M., Hunter, G., Collins, R. L., Zenk, S. N., Cummins, S., Beckman, R., Nugroho, A. K., Sloan, J. C., Wagner, L., &amp; Dubowitz, T. (2017). Does opening a supermarket in a food desert change the food environment? <em>Health &amp; Place</em>, <em>46</em>, 249–256. <a href="https://doi.org/10.1016/j.healthplace.2017.06.002" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.healthplace.2017.06.002</a>
+    </p>
 
-        <p>
-          Janda, K. M., Salvo, D., Ranjit, N., Hoelscher, D. M., Nielsen, A., Lemoine, P., Casnovsky, J., &amp; van den Berg, A. (2024). Who shops at their nearest grocery store? A cross-sectional exploration of disparities in geographic food access among a low-income, racially/ethnically diverse cohort in Central Texas. <em>Journal of Hunger &amp; Environmental Nutrition</em>, <em>19</em>(3)
-        </p>
-        <!-- Paste your remaining references here -->
-      </div>
-    </section>
+    <p>
+      Google. (n.d.). <em>Google Maps Platform</em>. Google for Developers. <a href="https://developers.google.com/maps" target="_blank" rel="noopener noreferrer">https://developers.google.com/maps</a>
+    </p>
+
+    <p>
+      Janda, K. M., Salvo, D., Ranjit, N., Hoelscher, D. M., Nielsen, A., Lemoine, P., Casnovsky, J., &amp; van den Berg, A. (2024). Who shops at their nearest grocery store? A cross-sectional exploration of disparities in geographic food access among a low-income, racially/ethnically diverse cohort in Central Texas. <em>Journal of Hunger &amp; Environmental Nutrition</em>, <em>19</em>(3), 355–375. <a href="https://doi.org/10.1080/19320248.2022.2128962" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/19320248.2022.2128962</a>
+    </p>
+
+    <p>
+      Kikuchi, H., Inoue, T., Nakajima, H., &amp; Koizumi, H. (2026). Democratizing high-resolution urban data: A cost-effective greedy algorithm for POI retrieval using Google Places API. <em>ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences</em>, <em>XII-4-W2-2026</em>, 89–95. <a href="https://doi.org/10.5194/isprs-annals-XII-4-W2-2026-89-2026" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/isprs-annals-XII-4-W2-2026-89-2026</a>
+    </p>
+
+    <p>
+      Metropolitan Transportation Commission. (2024, April 2). <em>San Francisco Bay Region 2020 census tracts (clipped)</em> [Data set]. MTC Open Data. <a href="https://opendata.mtc.ca.gov/datasets/san-francisco-bay-region-2020-census-tracts-clipped/about" target="_blank" rel="noopener noreferrer">https://opendata.mtc.ca.gov/datasets/san-francisco-bay-region-2020-census-tracts-clipped/about</a>
+    </p>
+
+    <p>
+      OpenStreetMap contributors. (n.d.). <em>OpenStreetMap</em> [Data set]. <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">https://www.openstreetmap.org</a>
+    </p>
+
+    <p>
+      Sentient Media. (2021, July). <em>Map inequality food</em> [Image]. <a href="https://sentientmedia.org/wp-content/uploads/2021/07/map-inequality-food.jpg" target="_blank" rel="noopener noreferrer">https://sentientmedia.org/wp-content/uploads/2021/07/map-inequality-food.jpg</a>
+    </p>
+
+    <p>
+      U.S. Census Bureau. (2024). <em>American Community Survey 5-year data (2020–2024)</em> [Data set]. U.S. Department of Commerce. <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html" target="_blank" rel="noopener noreferrer">https://www.census.gov/data/developers/data-sets/acs-5year.html</a>
+    </p>
+
+    <p>
+      U.S. Department of Agriculture, Economic Research Service. (2026). <em>Food Access Research Atlas</em>. <a href="https://www.ers.usda.gov/data-products/food-access-research-atlas" target="_blank" rel="noopener noreferrer">https://www.ers.usda.gov/data-products/food-access-research-atlas</a>
+    </p>
+  </div>
+</section>
 
   </main>
 
