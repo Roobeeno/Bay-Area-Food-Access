@@ -464,6 +464,8 @@
 
         #results .figure-block {
           margin: 1.5rem 0 2.25rem 0;
+          opacity: 1;
+          transform: none;
         }
 
         #results .figure-block img {
@@ -487,12 +489,12 @@
         }
       </style>
 
-      <h2>Results</h2>
+      <h2 class="fade-in">Results</h2>
 
       <div class="analysis-section">
         <h3>Socioeconomic Indicators</h3>
 
-        <div class="figure-block fade-in">
+        <div class="figure-block">
           <h4>Figure 1</h4>
           <p>
             Here we compare socioeconomic and food access need indicators across 859 populated census tracts in Alameda, Contra Costa, and San Francisco counties using 2020–2024 US Census ACS 5-year estimates. Across all selected tracts, drop-down switches the comparison of 4 key need indicators (% no vehicle, below poverty, receiving SNAP, median income) and hovering over a tract shows detailed metrics. Darker colors indicate higher need; thus, the income scale is reversed. Bold black outlines highlight the top 15 ‘high need’ tracts (areas in top 25% for both zero-vehicle households and SNAP participation).
@@ -512,7 +514,7 @@
 
         <h3>Distance &amp; Travel Time</h3>
 
-        <div class="figure-block fade-in">
+        <div class="figure-block">
           <h4>Figure 2</h4>
           <p>
             This interactive map displays walking-distance food swamp ratios across the Bay Area, allowing you to hover over any census tract to inspect its tract name, food swamp ratio, average stores within 0.5 miles of a sample point, number of stores nearby, population, and percentage of the population that does not own vehicles.
@@ -530,7 +532,7 @@
           </p>
         </div>
 
-        <div class="figure-block fade-in">
+        <div class="figure-block">
           <h4>Figure 3</h4>
           <p>
             As opposed to looking at just birds-eye distance, the following interactive map shows travel time to the nearest 10 stores based on actual street networks for walking, driving, and biking. It also considers the car-free gap (the extra time to get to the nearest 10 stores on foot as compared to by car) and the tract-average penalty—a weighted metric multiplying the share of households without a vehicle by the car-free gap to show extra travel minutes averaged over all households.
@@ -548,7 +550,7 @@
           </p>
         </div>
 
-        <div class="figure-block fade-in">
+        <div class="figure-block">
           <h4>Figure 4</h4>
           <p>
             This scatter plot unpacks the tract-average penalty by comparing each tract’s zero-vehicle household share against its car-free time gap (extra walking versus driving minutes) across store types, with point size showing total car-free households and dashed lines marking 1-, 2-, and 4-minute penalty curves.
@@ -563,7 +565,7 @@
 
         <h3>Food Accessibility and Health Outcomes</h3>
 
-        <div class="figure-block fade-in">
+        <div class="figure-block">
           <h4>Figure 5</h4>
           <img src="outputs/obesity_map.png" alt="Geographic variation in estimated adult obesity prevalence across Bay Area census tracts">
           <p>
@@ -571,7 +573,7 @@
           </p>
         </div>
 
-        <div class="figure-block fade-in">
+        <div class="figure-block">
           <h4>Figure 6</h4>
           <img src="outputs/health_distance_heatmap.png" alt="Correlation heatmap of food store distances and chronic health conditions">
           <p>
@@ -579,7 +581,7 @@
           </p>
         </div>
 
-        <div class="figure-block fade-in">
+        <div class="figure-block">
           <h4>Figure 7</h4>
           <img src="outputs/grocery_distance_obesity.png" alt="Scatter plot showing Simpson's paradox between walking distance to grocery stores and obesity">
           <p>
@@ -587,7 +589,7 @@
           </p>
         </div>
 
-        <div class="figure-block fade-in">
+        <div class="figure-block">
           <h4>Figure 8</h4>
           <img src="outputs/health_swamp_heatmap.png" alt="Correlation heatmap of food swamp ratios and health outcomes at 0.5-mile and 5-mile radii">
           <p>
@@ -595,7 +597,7 @@
           </p>
         </div>
 
-        <div class="figure-block fade-in">
+        <div class="figure-block">
           <h4>Figure 9</h4>
           <img src="outputs/census_health_heatmap.png" alt="Correlation heatmap of socioeconomic indicators and chronic health outcomes">
           <p>
@@ -667,7 +669,7 @@
         <p>
           Janda, K. M., Salvo, D., Ranjit, N., Hoelscher, D. M., Nielsen, A., Lemoine, P., Casnovsky, J., &amp; van den Berg, A. (2024). Who shops at their nearest grocery store? A cross-sectional exploration of disparities in geographic food access among a low-income, racially/ethnically diverse cohort in Central Texas. <em>Journal of Hunger &amp; Environmental Nutrition</em>, <em>19</em>(3)
         </p>
-        <!-- Paste your remaining references (Kikuchi et al., MTC, U.S. Census Bureau, etc.) here -->
+        <!-- Paste your remaining references here -->
       </div>
     </section>
 
