@@ -1,4 +1,7 @@
-# Bay-Area-Food-Access
+### Bay-Area-Food-Access
+# Group 17, Track B
+## Hafsa, Robin, Vianna and Kwanghyun
+# Link to website: https://roobeeno.github.io/Bay-Area-Food-Access/
 
 To run this analysis, all the provided datasets have already been retrieved and stored in the data directory. Simply run the included midterm.ipynb file.
 
