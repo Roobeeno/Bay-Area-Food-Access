@@ -293,62 +293,119 @@
 
     <section id="data-description" class="story-section fade-in">
       <h2>Data Description</h2>
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col"></th>
-              <th scope="col">Census</th>
-              <th scope="col">Tract Geometries</th>
-              <th scope="col">Store Location &amp; Type</th>
-              <th scope="col">Road Networks</th>
-              <th scope="col">Public Health Indicators</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Coverage</th>
-              <td>ACS 5-year (2020-2024)</td>
-              <td>Alameda, Contra Costa and SF Counties retained</td>
-              <td>Grocery, Convenience, and Liquor stores in Alameda, Contra Costa and SF Counties retained</td>
-              <td>Walk, Bike, and Driving networks in Alameda, Contra Costa and SF Counties retained</td>
-              <td>Indicators from Alameda, Contra Costa and SF Counties retained (2025)</td>
-            </tr>
-            <tr>
-              <th scope="row">Granularity</th>
-              <td>Tract level</td>
-              <td>Tract Level</td>
-              <td>Establishment/rooftop-level point features</td>
-              <td>vertex-level street and path centerline network data</td>
-              <td>Tract Level</td>
-            </tr>
-            <tr>
-              <th scope="row">Type</th>
-              <td>Numeric</td>
-              <td>Numeric</td>
-              <td>Mixed JSON</td>
-              <td>Mixed</td>
-              <td>Numeric</td>
-            </tr>
-            <tr>
-              <th scope="row">Format</th>
-              <td>Tabular</td>
-              <td>Tabular</td>
-              <td>Tabular</td>
-              <td>Graphml files</td>
-              <td>Tabular</td>
-            </tr>
-            <tr>
-              <th scope="row">Source</th>
-              <td><a href="https://www.census.gov/data/developers/data-sets/acs-5year.html" target="_blank" rel="noopener noreferrer">US Census Bureau</a></td>
-              <td><a href="https://opendata.mtc.ca.gov/datasets/san-francisco-bay-region-2020-census-tracts-clipped/about" target="_blank" rel="noopener noreferrer">SF Bay Area Census tract shapefiles</a></td>
-              <td><a href="https://developers.google.com/maps" target="_blank" rel="noopener noreferrer">Google Maps API</a></td>
-              <td><a href="https://osmnx.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">OpenStreetMap NetworkX</a></td>
-              <td><a href="https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb/about_data" target="_blank" rel="noopener noreferrer">CDC PLACES 2025</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <style>
+  .data-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  .data-summary-table {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background-color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #2c333a;
+  }
+
+  .data-summary-table th,
+  .data-summary-table td {
+    border: 1px solid #d8dee4;
+    padding: 16px 18px;
+    text-align: left;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+
+  .data-summary-table thead th {
+    background-color: #f4f5f7;
+    font-weight: 700;
+    color: #1f2328;
+  }
+
+  .data-summary-table tbody th {
+    background-color: #ffffff;
+    font-weight: 700;
+    color: #1f2328;
+  }
+
+  .data-summary-table a {
+    color: #1e6bb8;
+    text-decoration: underline;
+  }
+
+  .data-summary-table a:hover {
+    color: #144a80;
+  }
+</style>
+
+<div class="data-table-container">
+  <table class="data-summary-table">
+    <colgroup>
+      <col style="width: 13%;">
+      <col style="width: 17.4%;">
+      <col style="width: 17.4%;">
+      <col style="width: 17.4%;">
+      <col style="width: 17.4%;">
+      <col style="width: 17.4%;">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">Census</th>
+        <th scope="col">Tract Geometries</th>
+        <th scope="col">Store Location &amp; Type</th>
+        <th scope="col">Road Networks</th>
+        <th scope="col">Public Health Indicators</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Coverage</th>
+        <td>ACS 5-year (2020-2024)</td>
+        <td>Alameda, Contra Costa and SF Counties retained</td>
+        <td>Grocery, Convenience, and Liquor stores in Alameda, Contra Costa and SF Counties retained</td>
+        <td>Walk, Bike, and Driving networks in Alameda, Contra Costa and SF Counties retained</td>
+        <td>Indicators from Alameda, Contra Costa and SF Counties retained (2025)</td>
+      </tr>
+      <tr>
+        <th scope="row">Granularity</th>
+        <td>Tract level</td>
+        <td>Tract Level</td>
+        <td>Establishment/rooftop-level point features</td>
+        <td>vertex-level street and path centerline network data</td>
+        <td>Tract Level</td>
+      </tr>
+      <tr>
+        <th scope="row">Type</th>
+        <td>Numeric</td>
+        <td>Numeric</td>
+        <td>Mixed JSON</td>
+        <td>Mixed</td>
+        <td>Numeric</td>
+      </tr>
+      <tr>
+        <th scope="row">Format</th>
+        <td>Tabular</td>
+        <td>Tabular</td>
+        <td>Tabular</td>
+        <td>Graphml files</td>
+        <td>Tabular</td>
+      </tr>
+      <tr>
+        <th scope="row">Source</th>
+        <td><a href="https://www.census.gov/data/developers/data-sets/acs-5year.html" target="_blank" rel="noopener noreferrer">US Census Bureau</a></td>
+        <td><a href="https://opendata.mtc.ca.gov/datasets/san-francisco-bay-region-2020-census-tracts-clipped/about" target="_blank" rel="noopener noreferrer">SF Bay Area Census tract shapefiles</a></td>
+        <td><a href="https://developers.google.com/maps" target="_blank" rel="noopener noreferrer">Google Maps API</a></td>
+        <td><a href="https://osmnx.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">OpenStreetMap NetworkX</a></td>
+        <td><a href="https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb/about_data" target="_blank" rel="noopener noreferrer">CDC PLACES 2025</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
     </section>
 
     <section id="data-cleaning" class="story-section fade-in">
