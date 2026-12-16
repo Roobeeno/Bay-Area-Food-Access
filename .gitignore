@@ -2,3 +2,5 @@ data/tiles/
 data/*.pkl
 .DS_Store
 .ipynb_checkpoints/
+data/processed/*.pkl
+*.pkl
