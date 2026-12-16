@@ -24,11 +24,10 @@ from pyproj import Transformer
 from shapely.geometry import Point
 
 API_KEY = os.environ.get("GOOGLE_API_KEY", "key")
-TRACTS_PATH = "selected_bay_tracts"
-
-BASE_DIR = Path("Bay-Area-Food-Access")
+BASE_DIR = Path(".")
+TRACTS_PATH = BASE_DIR / "data" / "processed" / "selected_bay_tracts.csv"
 OUTPUT_DIR = BASE_DIR / "outputs"
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = BASE_DIR / "data" / "raw"
 CHECKPOINT_PATH = OUTPUT_DIR / "places_checkpoint.pkl"
 
 PLACES_URL = "https://places.googleapis.com/v1/places:searchNearby"
