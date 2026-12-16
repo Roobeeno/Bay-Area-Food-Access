@@ -441,126 +441,117 @@
 </div>
     </section>
 
-    <section id="results" class="story-section fade-in">
+   <section id="results" class="story-section fade-in">
+      <style>
+        #results .analysis-section {
+          font-size: 0.95rem;
+          line-height: 1.6;
+          color: #2c333a;
+          margin: 1.5rem 0;
+        }
+
+        #results .analysis-section h3 {
+          color: #1f2328;
+          margin-top: 2.25rem;
+          margin-bottom: 1rem;
+        }
+
+        #results .analysis-section h4 {
+          color: #1f2328;
+          margin-top: 1.75rem;
+          margin-bottom: 0.75rem;
+        }
+
+        #results .figure-block {
+          margin: 1.5rem 0 2.25rem 0;
+        }
+
+        #results .figure-block img {
+          display: block;
+          width: 100%;
+          max-width: 900px;
+          height: auto;
+          margin: 1rem 0;
+          border: 1px solid #d8dee4;
+          border-radius: 4px;
+          background-color: #ffffff;
+        }
+
+        #results .interactive-map-frame {
+          width: 100%;
+          height: 650px;
+          margin: 1.25rem 0;
+          border: 1px solid #d8dee4;
+          border-radius: 4px;
+          background-color: #ffffff;
+        }
+      </style>
+
       <h2>Results</h2>
 
-<style>
-  .analysis-section {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #2c333a;
-    margin: 2rem 0;
-  }
+      <div class="analysis-section">
+        <h3>Socioeconomic Indicators</h3>
 
-  .analysis-section h2 {
-    color: #1f2328;
-    margin-top: 2.25rem;
-    margin-bottom: 1rem;
-  }
+        <div class="figure-block">
+          <h4>Figure 1</h4>
+          <p>
+            Here we compare socioeconomic and food access need indicators across 859 populated census tracts in Alameda, Contra Costa, and San Francisco counties using 2020–2024 US Census ACS 5-year estimates. Across all selected tracts, drop-down switches the comparison of 4 key need indicators (% no vehicle, below poverty, receiving SNAP, median income) and hovering over a tract shows detailed metrics. Darker colors indicate higher need; thus, the income scale is reversed. Bold black outlines highlight the top 15 ‘high need’ tracts (areas in top 25% for both zero-vehicle households and SNAP participation).
+          </p>
 
-  .analysis-section h3 {
-    color: #1f2328;
-    margin-top: 1.75rem;
-    margin-bottom: 0.75rem;
-  }
+          <iframe
+            class="interactive-map-frame"
+            src="outputs/high_need_census_tract_analysis.html"
+            title="High Need Census Tract Analysis"
+            loading="lazy">
+          </iframe>
 
-  .figure-block {
-    margin: 1.5rem 0 2.25rem 0;
-  }
+          <p>
+            The top 15 tracts identified as ‘high need’ reveal a heavy concentration in SF urban areas, particularly in the Tenderloin, Chinatown, and Fillmore districts. Because of the equal weighting between zero-vehicle households and the percentage receiving SNAP, this analysis may tend to prioritize the transit SF neighborhoods over car-dependent East Bay areas. Across the top 10 tracts, 68.1% to 92.2% of households lack a vehicle, median incomes are between $12,908- $28,958, and 37.0% to 91.3% receive SNAP, which all still points to a strong reliance and need for walkable food access. The tract 9805.01, sitting at the top with 100% of residents below 200% of the poverty line and a $12,908 median income, represents a large swath of McLaren Park with a smaller residential community, which mainly consists of a senior housing population (U.S. Census Bureau, 2024). This presents an acute need since much of the population faces a combination of very low income and minimal vehicle ownership. On the other hand, suppressed median income data in the Tenderloin (tracts: 124.03 &amp; 124.04) may be due to estimates having high concentrations of single room occupancy hotels or transitional housing because of small sample sizes and high margins of error. This highlights why pairing income with SNAP and vehicle-access indicators is important, so vulnerable populations are not overlooked.
+          </p>
+        </div>
 
-  .figure-block img {
-    display: block;
-    width: 100%;
-    max-width: 900px;
-    height: auto;
-    margin: 1rem 0;
-    border: 1px solid #d8dee4;
-    border-radius: 4px;
-    background-color: #ffffff;
-  }
+        <h3>Food Accessibility and Health Outcomes</h3>
 
-  .interactive-map-frame {
-    width: 100%;
-    height: 650px;
-    margin: 1.25rem 0;
-    border: 1px solid #d8dee4;
-    border-radius: 4px;
-    background-color: #ffffff;
-  }
-</style>
-  <!-- Hafsa -->
+        <div class="figure-block">
+          <h4>Figure #</h4>
+          <img src="outputs/obesity_map.png" alt="Geographic variation in estimated adult obesity prevalence across Bay Area census tracts">
+          <p>
+            This map shows the geographic variation in estimated adult obesity prevalence across census tracts in Alameda, Contra Costa, and San Francisco counties. These differences led us to further explore how food accessibility and socioeconomic factors may be related to health outcomes.
+          </p>
+        </div>
 
-<div class="analysis-section">
-  <h2>Socioeconomic Indicators</h2>
+        <div class="figure-block">
+          <h4>Figure #</h4>
+          <img src="outputs/health_distance_heatmap.png" alt="Correlation heatmap of food store distances and chronic health conditions">
+          <p>
+            Overall, we observed weak to moderate positive correlations between food store distances and chronic health conditions. High blood pressure showed some of the strongest correlations (0.30–0.34), with higher prevalence generally observed in census tracts farther away from food stores.
+          </p>
+        </div>
 
-  <div class="figure-block">
-    <h3>Figure 1</h3>
-    <p>
-      Here we compare socioeconomic and food access need indicators across 859 populated census tracts in Alameda, Contra Costa, and San Francisco counties using 2020–2024 US Census ACS 5-year estimates. Across all selected tracts, drop-down switches the comparison of 4 key need indicators (% no vehicle, below poverty, receiving SNAP, median income) and hovering over a tract shows detailed metrics. Darker colors indicate higher need; thus, the income scale is reversed. Bold black outlines highlight the top 15 ‘high need’ tracts (areas in top 25% for both zero-vehicle households and SNAP participation).
-    </p>
+        <div class="figure-block">
+          <h4>Figure #</h4>
+          <img src="outputs/grocery_distance_obesity.png" alt="Scatter plot showing Simpson's paradox between walking distance to grocery stores and obesity">
+          <p>
+            Interestingly, walking distance to grocery stores was positively correlated with obesity (0.25) when looking at all three counties together. However, this relationship reversed when examining each county individually, where greater walking distances were associated with lower obesity rates. This is an example of Simpson's paradox and highlights how looking at the overall results can mask patterns within individual counties.
+          </p>
+        </div>
 
-    <iframe
-      class="interactive-map-frame"
-      src="outputs/high_need_census_tract_analysis.html"
-      title="High Need Census Tract Analysis"
-      loading="lazy">
-    </iframe>
+        <div class="figure-block">
+          <h4>Figure #</h4>
+          <img src="outputs/health_swamp_heatmap.png" alt="Correlation heatmap of food swamp ratios and health outcomes at 0.5-mile and 5-mile radii">
+          <p>
+            We also wanted to explore whether the types of food stores available in an area were related to health outcomes. Within a five-mile radius, having more grocery stores relative to convenience and liquor stores was associated with lower rates of obesity (−0.28) and high blood pressure (−0.21). We observed much weaker correlations within the half-mile radius, indicating that the geographic scale of our analysis may influence the patterns we observe.
+          </p>
+        </div>
 
-    <p>
-      The top 15 tracts identified as ‘high need’ reveal a heavy concentration in SF urban areas, particularly in the Tenderloin, Chinatown, and Fillmore districts. Because of the equal weighting between zero-vehicle households and the percentage receiving SNAP, this analysis may tend to prioritize the transit SF neighborhoods over car-dependent East Bay areas. Across the top 10 tracts, 68.1% to 92.2% of households lack a vehicle, median incomes are between $12,908- $28,958, and 37.0% to 91.3% receive SNAP, which all still points to a strong reliance and need for walkable food access. The tract 9805.01, sitting at the top with 100% of residents below 200% of the poverty line and a $12,908 median income, represents a large swath of McLaren Park with a smaller residential community, which mainly consists of a senior housing population (U.S. Census Bureau, 2024). This presents an acute need since much of the population faces a combination of very low income and minimal vehicle ownership. On the other hand, suppressed median income data in the Tenderloin (tracts: 124.03 &amp; 124.04) may be due to estimates having high concentrations of single room occupancy hotels or transitional housing because of small sample sizes and high margins of error. This highlights why pairing income with SNAP and vehicle-access indicators is important, so vulnerable populations are not overlooked.
-    </p>
-  </div>
-
-  <!--robin-->
-
-    <!--kwang-->
-
-  <!-- Vianna -->
-
-  <h2>Food Accessibility and Health Outcomes</h2>
-
-  <div class="figure-block">
-    <h3>Figure #</h3>
-    <img src="outputs/obesity_map.png" alt="Geographic variation in estimated adult obesity prevalence across Bay Area census tracts">
-    <p>
-      This map shows the geographic variation in estimated adult obesity prevalence across census tracts in Alameda, Contra Costa, and San Francisco counties. These differences led us to further explore how food accessibility and socioeconomic factors may be related to health outcomes.
-    </p>
-  </div>
-
-  <div class="figure-block">
-    <h3>Figure #</h3>
-    <img src="outputs/health_distance_heatmap.png" alt="Correlation heatmap of food store distances and chronic health conditions">
-    <p>
-      Overall, we observed weak to moderate positive correlations between food store distances and chronic health conditions. High blood pressure showed some of the strongest correlations (0.30–0.34), with higher prevalence generally observed in census tracts farther away from food stores.
-    </p>
-  </div>
-
-  <div class="figure-block">
-    <h3>Figure #</h3>
-    <img src="outputs/grocery_distance_obesity.png" alt="Scatter plot showing Simpson's paradox between walking distance to grocery stores and obesity">
-    <p>
-      Interestingly, walking distance to grocery stores was positively correlated with obesity (0.25) when looking at all three counties together. However, this relationship reversed when examining each county individually, where greater walking distances were associated with lower obesity rates. This is an example of Simpson's paradox and highlights how looking at the overall results can mask patterns within individual counties.
-    </p>
-  </div>
-
-  <div class="figure-block">
-    <h3>Figure #</h3>
-    <img src="outputs/health_swamp_heatmap.png" alt="Correlation heatmap of food swamp ratios and health outcomes at 0.5-mile and 5-mile radii">
-    <p>
-      We also wanted to explore whether the types of food stores available in an area were related to health outcomes. Within a five-mile radius, having more grocery stores relative to convenience and liquor stores was associated with lower rates of obesity (−0.28) and high blood pressure (−0.21). We observed much weaker correlations within the half-mile radius, indicating that the geographic scale of our analysis may influence the patterns we observe.
-    </p>
-  </div>
-
-  <div class="figure-block">
-    <h3>Figure #</h3>
-    <img src="outputs/census_health_heatmap.png" alt="Correlation heatmap of socioeconomic indicators and chronic health outcomes">
-    <p>
-      Socioeconomic factors generally showed stronger correlations with health outcomes than our food accessibility measures. Tracts with higher median household incomes tended to have lower rates of diabetes (−0.56), stroke (−0.55), and obesity (−0.50). On the other hand, areas with a greater percentage of households receiving SNAP tended to have higher prevalence of chronic health conditions. These results suggest that food accessibility alone may not fully explain the geographic differences in health outcomes.
-    </p>
-  </div>
-</div>
-
-      
+        <div class="figure-block">
+          <h4>Figure #</h4>
+          <img src="outputs/census_health_heatmap.png" alt="Correlation heatmap of socioeconomic indicators and chronic health outcomes">
+          <p>
+            Socioeconomic factors generally showed stronger correlations with health outcomes than our food accessibility measures. Tracts with higher median household incomes tended to have lower rates of diabetes (−0.56), stroke (−0.55), and obesity (−0.50). On the other hand, areas with a greater percentage of households receiving SNAP tended to have higher prevalence of chronic health conditions. These results suggest that food accessibility alone may not fully explain the geographic differences in health outcomes.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section id="conclusion" class="story-section fade-in">
