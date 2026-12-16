@@ -409,7 +409,36 @@
 
     <section id="data-cleaning" class="story-section fade-in">
       <h2>Data Cleaning</h2>
-      <!-- Add content here -->
+      <div class="data-cleaning">
+  <h3><em>Census Data</em></h3>
+  <p>
+    For census data, we made an API call to the ACS 5-year (2020-2024) data and merged it with <a href="https://opendata.mtc.ca.gov/datasets/san-francisco-bay-region-2020-census-tracts-clipped/about" target="_blank" rel="noopener noreferrer">MTC’s clipped SF Bay Area Census tract shapefiles</a> for tract geometries. The result was a dataset of 865 census-tract-level records from the <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html" target="_blank" rel="noopener noreferrer">US Census Bureau</a>, filtering for Alameda, Contra Costa, and SF counties. ACS variable codes were renamed to their respective descriptive labels, numeric variables as integers or floats, and geographic identifiers as strings. We removed six census tracts with a population of zero (approximately 0.7% of the original dataset), as they are not applicable to our analysis of populated areas and the redundant column <code>countyfp</code> from the join. This leaves us with 859 tracts.
+  </p>
+  <p>
+    After population filtering, we replaced 35 invalid Census data points, coded as sentinel values for aggregated estimates (10 household-income, 21 per-capita income values, 2 aggregate-vehicle, 2 avg-household size) to NaN, so as to not distort summary statistics and visualizations. We estimated and filled in 24 of the aggregate vehicle columns values using the household vehicle columns from the initial census call. We assigned 4 to households with 4+ vehicles; thus, the estimate may undercount actual totals and was flagged in a separate column. We also kept and flagged household incomes top-coded at $250,001. We also mapped county codes to readable county categories.
+  </p>
+
+  <h3><em>Google Maps Scrape</em></h3>
+  <p>
+    We used Google Maps Places API to perform a one-time harvest of all grocery stores, convenience stores, and liquor stores in San Francisco and the East Bay. Using <a href="https://isprs-annals.copernicus.org/articles/XII-4-W2-2026/89/2026/isprs-annals-XII-4-W2-2026-89-2026.pdf" target="_blank" rel="noopener noreferrer">Kikuchi et al (2026)</a> as inspiration, we minimized API calls using an adaptive grid search that recursively split map squares until they contained fewer than 7 tract centroids, discarding non-land cells and assigning scaled search radii (100 m–50 km). API calls can return 20 stores max per search, so if one call produced 20 results, circles were further split into children and queried again so that as few stores were missed as possible. Results containing place ID, name, coordinates, address, business status, primary type, and subtypes were saved to <code>bay_food_places.csv</code>.
+  </p>
+  <p>
+    Our harvest scanned through 862 tracts and returned 3350 stores. After filtering out extraneous types and deduplicating entries, 2911 stores remained, comprising 669 liquor stores, 890 convenience stores, and 1352 grocery stores. Subtypes inform our cultural food analysis. Some stores may not sit perfectly in their <code>primary_type</code> label, but spot analysis confirms that Google Maps primary type labeling is an adequate descriptor of a store’s primary function for this analysis.
+  </p>
+
+  <h3><em>Distance &amp; Time to Stores</em></h3>
+  <p>
+    Tracts were discretized into a regular grid of 200 meter-spaced sample parts, guaranteeing each tract be sampled at least once. All stores within walking (0.5 miles) and driving (5 miles) distance of a point were counted according to their type (All, Grocery, Convenience, Liquor) and grouped according to tract. Counts were normalized per 100 residents and then used to compute food swamp ratios (# grocery stores / (# liquor, convenience stores). This method avoids generalizing distance to one centroid in the middle of large tracts.
+  </p>
+  <p>
+    To calculate actual travel times according to street network and by modes, tracts were discretized into a regular grid of 100 meter-spaced sample points, and both sample points and stores were snapped to their nearest nodes on directed walking, biking, and driving street networks (excluding sample points more than 500 meters from a road node). Using Pandana, shortest-path network distances were calculated from each sample point to the 10 nearest stores of each type (All, Grocery, Convenience, Liquor) within mode-specific search radii (10 km walking, 20 km biking, and 50 km driving). Mean distances across the 10 nearest stores were converted into travel times using constant mode speeds (1.3 m/s walking, 6.39 m/s biking, and 15.65 m/s driving) and averaged by tract.
+  </p>
+
+  <h3><em>Health Data</em></h3>
+  <p>
+    The health data was obtained from the <a href="https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb/about_data" target="_blank" rel="noopener noreferrer">CDC PLACES</a> dataset and filtered to include census tracts in Alameda, Contra Costa, and San Francisco counties. We selected five health indicators: obesity, diabetes, coronary heart disease, stroke, and high blood pressure. The data was then reshaped from long to wide format so that each row represented a census tract and each health indicator had its own column. We also standardized column names and preserved the confidence intervals for each estimate. The cleaned dataset was saved as <code>health_by_tract.csv</code> and later merged with food accessibility and census data using GEOIDs.
+  </p>
+</div>
     </section>
 
     <section id="results" class="story-section fade-in">
@@ -478,6 +507,10 @@
 
   <p>
     Janda, K. M., Salvo, D., Ranjit, N., Hoelscher, D. M., Nielsen, A., Lemoine, P., Casnovsky, J., &amp; van den Berg, A. (2024). Who shops at their nearest grocery store? A cross-sectional exploration of disparities in geographic food access among a low-income, racially/ethnically diverse cohort in Central Texas. <em>Journal of Hunger &amp; Environmental Nutrition</em>, <em>19</em>(3), 355–375. <a href="https://doi.org/10.1080/19320248.2022.2128962" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/19320248.2022.2128962</a>
+  </p>
+
+  <p>
+    Kikuchi, H., Inoue, T., Nakajima, H., &amp; Koizumi, H. (2026). Democratizing high-resolution urban data: A cost-effective greedy algorithm for POI retrieval using Google Places API. <em>ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences</em>, <em>XII-4/W2-2026</em>, 89. <a href="https://doi.org/10.5194/isprs-annals-XII-4-W2-2026-89-2026" target="_blank" rel="noopener noreferrer">https://doi.org/10.5194/isprs-annals-XII-4-W2-2026-89-2026</a>
   </p>
 
   <p>
