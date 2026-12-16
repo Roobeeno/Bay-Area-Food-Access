@@ -563,10 +563,42 @@
           </p>
         </div>
 
-        <h3>Food Accessibility and Health Outcomes</h3>
+          <h3>Cultural Food Accessibility</h3>
 
         <div class="figure-block">
           <h4>Figure 5</h4>
+            <p>
+              Here we have the cultural food accessibility map. Each map is restricted to the relevant tracts based on the population of the ethnicity. There is some overlap between the three maps, but we can also see distinctive differences.
+            </p>
+
+       <iframe
+        class="interactive-map-frame"
+        src="outputs/MainCulturalAccessMap.html"
+        title="Bay Area Cultural Food Accessibility Interactive Map"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="figure-block">
+      <h4>Figure 6</h4>
+      <img src="outputs/mirage_disparity.png" alt="Disparity in food mirages across racial and socioeconomic communities">
+      <p>
+        After figuring out which areas are food mirages, we wanted to see how these could differently affect different communities. We see that tracts with a significant African-American population suffer more from food mirages. Low income communities may show <!-- Finish sentence here -->
+      </p>
+    </div>
+
+    <div class="figure-block">
+      <h4>Figure 7</h4>
+      <img src="outputs/quadrants_bar.png" alt="Comparison of USDA food desert classification and cultural food accessibility">
+      <p>
+      From the observed tracts, we can see that the criteria for a food desert differs from the criteria for cultural-food accessibility. Almost half of all tracts are not classified as food deserts, but do not have enough stores that provide the produce that the community needs.
+      </p>
+    </div>
+
+        <h3>Food Accessibility and Health Outcomes</h3>
+
+        <div class="figure-block">
+          <h4>Figure 8</h4>
           <img src="outputs/obesity_map.png" alt="Geographic variation in estimated adult obesity prevalence across Bay Area census tracts">
           <p>
             This map shows the geographic variation in estimated adult obesity prevalence across census tracts in Alameda, Contra Costa, and San Francisco counties. These differences led us to further explore how food accessibility and socioeconomic factors may be related to health outcomes.
@@ -574,7 +606,7 @@
         </div>
 
         <div class="figure-block">
-          <h4>Figure 6</h4>
+          <h4>Figure 9</h4>
           <img src="outputs/health_distance_heatmap.png" alt="Correlation heatmap of food store distances and chronic health conditions">
           <p>
             Overall, we observed weak to moderate positive correlations between food store distances and chronic health conditions. High blood pressure showed some of the strongest correlations (0.30–0.34), with higher prevalence generally observed in census tracts farther away from food stores.
@@ -582,7 +614,7 @@
         </div>
 
         <div class="figure-block">
-          <h4>Figure 7</h4>
+          <h4>Figure 10</h4>
           <img src="outputs/grocery_distance_obesity.png" alt="Scatter plot showing Simpson's paradox between walking distance to grocery stores and obesity">
           <p>
             Interestingly, walking distance to grocery stores was positively correlated with obesity (0.25) when looking at all three counties together. However, this relationship reversed when examining each county individually, where greater walking distances were associated with lower obesity rates. This is an example of Simpson's paradox and highlights how looking at the overall results can mask patterns within individual counties.
@@ -590,7 +622,7 @@
         </div>
 
         <div class="figure-block">
-          <h4>Figure 8</h4>
+          <h4>Figure 11</h4>
           <img src="outputs/health_swamp_heatmap.png" alt="Correlation heatmap of food swamp ratios and health outcomes at 0.5-mile and 5-mile radii">
           <p>
             We also wanted to explore whether the types of food stores available in an area were related to health outcomes. Within a five-mile radius, having more grocery stores relative to convenience and liquor stores was associated with lower rates of obesity (−0.28) and high blood pressure (−0.21). We observed much weaker correlations within the half-mile radius, indicating that the geographic scale of our analysis may influence the patterns we observe.
@@ -598,7 +630,7 @@
         </div>
 
         <div class="figure-block">
-          <h4>Figure 9</h4>
+          <h4>Figure 12</h4>
           <img src="outputs/census_health_heatmap.png" alt="Correlation heatmap of socioeconomic indicators and chronic health outcomes">
           <p>
             Socioeconomic factors generally showed stronger correlations with health outcomes than our food accessibility measures. Tracts with higher median household incomes tended to have lower rates of diabetes (−0.56), stroke (−0.55), and obesity (−0.50). On the other hand, areas with a greater percentage of households receiving SNAP tended to have higher prevalence of chronic health conditions. These results suggest that food accessibility alone may not fully explain the geographic differences in health outcomes.
