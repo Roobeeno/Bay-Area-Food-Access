@@ -3,7 +3,7 @@
 ## Hafsa, Robin, Vianna and Kwanghyun
 # Link to website: https://roobeeno.github.io/Bay-Area-Food-Access/
 
-To run this analysis, all the provided datasets have already been retrieved and stored in the data directory. Simply run the included midterm.ipynb file.
+To run this analysis, all the provided datasets have already been retrieved and stored in the data directory. Simply run the included main.ipynb file.
 
 If desiring to rerun the Google Maps harvest of stores again, the user must provide their own Google Maps API key. However, previously harvested data is already included in the data directory.
 
